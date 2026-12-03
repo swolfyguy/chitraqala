@@ -443,6 +443,31 @@
   @media (max-width:860px){ .themes-grid{grid-template-columns:1fr;} .theme-ph{aspect-ratio:16/10;} }
   @media (max-width:480px){ .incl-grid{grid-template-columns:1fr;} .wa-float span{display:none;} .wa-float{padding:0; width:52px; justify-content:center;} }
 
+
+  /* ===== HERO CAMERA ===== */
+  .hero .wrap{position:relative;}
+  .hero-cam{position:absolute; right:clamp(20px,5vw,64px); top:330px; width:clamp(200px,21vw,290px); color:var(--ink); animation:camFloat 6s ease-in-out infinite; pointer-events:none;}
+  .hero-cam svg{width:100%; height:auto; display:block; transform:rotate(-6deg);}
+  @keyframes camFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .logo-cam{width:22px; height:22px; vertical-align:-4px; margin-right:8px; color:var(--brick);}
+  .hero p.sub{max-width:480px;}
+  @media (max-width:1180px){ .hero-cam{position:static; width:170px; margin:0 0 10px auto;} .hero-cam svg{transform:rotate(-4deg);} }
+  @media (max-width:480px){ .hero-cam{width:140px;} }
+
+  /* ===== HERO SCROLLING PHOTO REEL ===== */
+  .hero-reel{margin:0 0 36px; padding:34px 0 40px; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+  .reel-track{display:flex; align-items:center; gap:20px; width:max-content; animation:reelMove 70s linear infinite;}
+  .hero-reel:hover .reel-track{animation-play-state:paused;}
+  .reel-item{flex:0 0 auto; display:block; width:clamp(140px,15vw,220px); aspect-ratio:3/4; background-size:cover; background-position:center 25%; background-repeat:no-repeat; border-radius:4px; box-shadow:0 18px 36px rgba(81,66,56,0.18); transition:transform .5s cubic-bezier(.16,.8,.24,1), box-shadow .5s ease;}
+  .reel-item.wide{width:clamp(220px,24vw,340px); aspect-ratio:3/2; background-position:center;}
+  .reel-item:nth-child(4n+1){transform:translateY(-20px) rotate(-2deg);}
+  .reel-item:nth-child(4n+2){transform:translateY(18px) rotate(1.5deg);}
+  .reel-item:nth-child(4n+3){transform:translateY(-6px) rotate(2deg);}
+  .reel-item:nth-child(4n){transform:translateY(24px) rotate(-1.5deg);}
+  .reel-item:hover{transform:translateY(-28px) rotate(0) scale(1.05); box-shadow:0 28px 48px rgba(81,66,56,0.28);}
+  @keyframes reelMove{to{transform:translateX(calc(-50% - 10px));}}
+  @media (max-width:860px){ .hero-reel{margin:0 0 18px; padding:24px 0 28px;} .reel-track{gap:14px; animation-duration:55s;} .reel-item{width:130px;} .reel-item.wide{width:200px;} @keyframes reelMove{to{transform:translateX(calc(-50% - 7px));}} }
+  @media (prefers-reduced-motion: reduce){ .reel-track{animation:none !important;} .hero-reel{overflow-x:auto; -webkit-mask-image:none; mask-image:none;} }
   /* ===== SINGLE-FILE PAGE SWITCHING ===== */
   main{animation:none;}
   .page{display:none;}
@@ -483,7 +508,7 @@
 
 <header>
   <div class="nav-inner">
-    <a href="#home" class="logo">Chitrakala <b>Photography</b></a>
+    <a href="#home" class="logo"><svg class="logo-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Chitrakala <b>Photography</b></a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav>
       <ul id="navList">
@@ -502,20 +527,60 @@
   <div class="page active" id="page-home">
 <!-- ============ HERO ============ -->
   <section class="hero" id="hero">
+    <div class="hero-reel">
+      <div class="reel-track">
+          <a href="#work" class="reel-item" style="background-image:var(--img-m1);" aria-label="Maternity photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-q1);" aria-label="Portrait photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f3);" aria-label="Family photograph — view our work"></a>
+          <a href="#work" class="reel-item wide" style="background-image:var(--img-p2);" aria-label="Pre-wedding photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m5);" aria-label="Maternity photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-q4);" aria-label="Portrait photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f2);" aria-label="Family photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-p4);" aria-label="Pre-wedding photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m2);" aria-label="Maternity photograph — view our work"></a>
+          <a href="#work" class="reel-item wide" style="background-image:var(--img-q2);" aria-label="Portrait photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m6);" aria-label="Maternity photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-p5);" aria-label="Pre-wedding photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f1);" aria-label="Family photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m3);" aria-label="Maternity photograph — view our work"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m1);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-q1);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f3);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item wide" style="background-image:var(--img-p2);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m5);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-q4);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f2);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-p4);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m2);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item wide" style="background-image:var(--img-q2);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m6);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-p5);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-f1);" aria-hidden="true" tabindex="-1"></a>
+          <a href="#work" class="reel-item" style="background-image:var(--img-m3);" aria-hidden="true" tabindex="-1"></a>
+      </div>
+    </div>
     <div class="wrap">
+      <div class="hero-cam reveal reveal-delay-2" aria-hidden="true">
+        <svg viewBox="0 0 260 190" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 62 h50 l14 -22 h66 l14 22 h80 a12 12 0 0 1 12 12 v92 a12 12 0 0 1 -12 12 h-212 a12 12 0 0 1 -12 -12 v-92 a12 12 0 0 1 12 -12 z" fill="#EBE2CC"/>
+          <path d="M6 96 h248" stroke-opacity="0.35"/>
+          <rect x="30" y="48" width="26" height="14" rx="3" fill="#F4EEDC"/>
+          <rect x="200" y="74" width="34" height="18" rx="3" fill="#F4EEDC"/>
+          <circle cx="210" cy="50" r="8" fill="#B9805F" stroke="#514238"/>
+          <circle cx="122" cy="120" r="50" fill="#F4EEDC"/>
+          <circle cx="122" cy="120" r="38" fill="#514238"/>
+          <circle cx="122" cy="120" r="26" stroke="#C7A18B" stroke-width="2.5"/>
+          <circle cx="122" cy="120" r="14" fill="#344A38" stroke="#C7A18B" stroke-width="2"/>
+          <circle cx="114" cy="111" r="5" fill="#F4EEDC" stroke="none" opacity="0.85"/>
+          <path d="M196 32 l-8 -14 M214 28 l2 -16 M230 38 l12 -10" stroke="#B9805F" stroke-width="2.5"/>
+        </svg>
+      </div>
       <div class="frame-count reveal">PUNE — BABY SHOWERS · MATERNITY · FAMILY · PRE-WEDDING</div>
       <h1 class="display reveal reveal-delay-1">Styled with care.<br>Caught <em>as it</em><br>happens.</h1>
       <p class="sub reveal reveal-delay-2">Chitrakala Photography is a Pune studio for baby showers, maternity, family and pre-wedding — with our own makeup artist and Rajwadi jewellery by The Qala included. You just show up. We take care of the look, the setup and every frame.</p>
       <div class="cta-row reveal reveal-delay-2">
         <a href="https://wa.me/917588059163" class="btn" target="_blank" rel="noopener">Book on WhatsApp</a>
         <a href="#services" class="link-arrow">See Packages →</a>
-      </div>
-      <div class="hero-strip reveal reveal-delay-3">
-        <div class="frame" data-n="F.01" style="background-image:var(--img-m1);" role="img" aria-label="Chitrakala photograph"></div>
-        <div class="frame" data-n="F.02" style="background-image:var(--img-q1);" role="img" aria-label="Chitrakala photograph"></div>
-        <div class="frame" data-n="F.03" style="background-image:var(--img-f3);" role="img" aria-label="Chitrakala photograph"></div>
-        <div class="frame" data-n="F.04" style="background-image:var(--img-p4);" role="img" aria-label="Chitrakala photograph"></div>
-        <div class="frame" data-n="F.05" style="background-image:var(--img-m5);" role="img" aria-label="Chitrakala photograph"></div>
       </div>
     </div>
   </section>
